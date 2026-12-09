@@ -27,3 +27,45 @@ html {
 body {
   @apply bg-void font-sans text-white antialiased;
 }
+
+/* ===================== Circle cursor (features/cursor) ===================== */
+/* The class is only added for mouse/trackpad devices, so touch keeps native behaviour. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+html:not(.custom-cursor) .custom-cursor-ring {
+  display: none;
+}
+.custom-cursor-ring > span {
+  position: absolute;
+  translate: -50% -50%;
+  border: 1.5px solid var(--color-neon);
+  border-radius: 9999px;
+  box-shadow:
+    0 0 10px rgb(34 255 102 / 0.45),
+    inset 0 0 6px rgb(34 255 102 / 0.25);
+  transition:
+    scale 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    background-color 0.25s ease;
+}
+.custom-cursor-ring[data-hover] > span {
+  scale: 1.6;
+  background-color: rgb(34 255 102 / 0.12);
+}
+.custom-cursor-ring[data-down] > span {
+  scale: 0.75;
+}
+.custom-cursor-ring[data-hover][data-down] > span {
+  scale: 1.3;
+}

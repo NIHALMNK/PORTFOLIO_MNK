@@ -37,6 +37,7 @@ src/
 │  │  │                      # SectionReadout, StackNavigator, BottomNav, ScrollCue
 │  │  ├─ lib/                # pure TS: radar.ts, ledEyes.ts, layout.ts, robotGeometry.ts
 │  │  └─ styles/hero.css
+│  ├─ cursor/                # CustomCursor: neon circle replacing the mouse pointer (config.ts: size, follow)
 │  ├─ navigation/            # SECTIONS config + NavigationProvider (shared active section)
 │  └─ audio/                 # AudioToggle (animated waveform) + Web Audio engine
 ├─ hooks/                    # usePointer, useAnimationFrame, usePrefersReducedMotion, useBodyScrollLock

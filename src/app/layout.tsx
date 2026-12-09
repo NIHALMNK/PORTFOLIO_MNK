@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Archivo, Inter, JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/config/site';
+import { CustomCursor } from '@/features/cursor';
 import { NavigationProvider } from '@/features/navigation';
 import { SplashProvider } from '@/features/splash';
 import './globals.css';
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SplashProvider frequency="always">
           <NavigationProvider>{children}</NavigationProvider>
         </SplashProvider>
+        <CustomCursor />
       </body>
     </html>
   );
