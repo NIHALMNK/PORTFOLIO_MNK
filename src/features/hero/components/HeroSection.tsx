@@ -64,7 +64,7 @@ export function HeroSection() {
       </div>
 
       {/* 2. CREATIVE (behind the head) */}
-      <div data-intro="title-top" className="absolute inset-x-0 top-[9%] z-10 flex justify-center sm:top-[8.5%]">
+      <div data-intro="title-top" className="absolute inset-x-0 top-[11%] z-10 flex justify-center sm:top-[10.5%]">
         <DistortedTitle text={HERO_CONTENT.titleTop} className="hero-title" active={active} />
       </div>
 
@@ -99,7 +99,7 @@ export function HeroSection() {
           <div className="hidden transition-opacity duration-300 group-has-[[data-open=true]]/stack:opacity-0 sm:block">
             <SectionReadout />
           </div>
-          <StackNavigator />
+          <StackNavigator className="-ml-5 origin-bottom-right scale-[0.72] sm:scale-[0.78]" />
         </div>
 
         <div data-intro-hud className="pointer-events-auto absolute bottom-3 left-1/2 hidden -translate-x-1/2 md:block">

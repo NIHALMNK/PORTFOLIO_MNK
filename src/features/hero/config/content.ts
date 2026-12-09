@@ -1,6 +1,6 @@
 /** All hero copy in one place. */
 export const HERO_CONTENT = {
-  brand: 'NIHAL-MNK',
+  brand: 'MNK',
   eyebrow: 'MULTIDISCIPLINARY',
   titleTop: 'CREATIVE',
   titleBottom: 'STUDIO',

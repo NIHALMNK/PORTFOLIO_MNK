@@ -6,8 +6,8 @@ import { damp } from '@/lib/math';
 import { cn } from '@/lib/cn';
 import { useAmbientAudio } from '../hooks/useAmbientAudio';
 
-const W = 28;
-const H = 14;
+const W = 22;
+const H = 11;
 const POINTS = 28;
 
 /**
@@ -46,7 +46,7 @@ export function AudioToggle({ className }: { className?: string }) {
       aria-pressed={enabled}
       aria-label={enabled ? 'Mute ambient audio' : 'Play ambient audio'}
       className={cn(
-        'group flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-white/80 transition hover:text-white focus-visible:ring-1 focus-visible:ring-neon focus-visible:outline-none sm:text-xs',
+        'group flex items-center gap-2 font-mono text-[9px] tracking-[0.2em] text-white/80 transition hover:text-white focus-visible:ring-1 focus-visible:ring-neon focus-visible:outline-none sm:text-[10px]',
         className,
       )}
     >
@@ -63,7 +63,7 @@ export function AudioToggle({ className }: { className?: string }) {
       AUDIO
       <span
         className={cn(
-          'size-1.5 rounded-full transition',
+          'size-1 rounded-full transition',
           enabled ? 'bg-neon shadow-[0_0_8px_var(--color-neon)]' : 'bg-white/30',
         )}
       />

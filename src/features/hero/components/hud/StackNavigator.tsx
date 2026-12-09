@@ -122,7 +122,7 @@ export function StackNavigator({ className }: { className?: string }) {
               <span
                 data-label
                 className={cn(
-                  'pointer-events-none absolute right-full mr-1 flex items-baseline gap-2 bg-void/70 px-1.5 py-0.5 font-mono text-[11px] tracking-[0.18em] whitespace-nowrap backdrop-blur-[2px] transition-colors',
+                  'pointer-events-none absolute right-full mr-1 flex items-baseline gap-2 bg-void/70 px-1.5 py-0.5 font-mono text-[11px] tracking-[0.18em] whitespace-nowrap backdrop-blur-[2px] transition-colors sm:text-xs',
                   current ? 'text-neon' : 'text-white/60 group-hover:text-white',
                 )}
               >

@@ -58,14 +58,14 @@ export function ScrollTelemetry() {
 
   return (
     <div className="font-mono leading-tight" aria-hidden="true">
-      <p className="text-2xl font-semibold text-neon drop-shadow-[0_0_8px_var(--color-neon)] sm:text-3xl">
+      <p className="text-lg font-semibold text-neon drop-shadow-[0_0_8px_var(--color-neon)] sm:text-xl">
         <span ref={pctRef}>000</span>
-        <span className="ml-0.5 text-xs text-white/60">%</span>
+        <span className="ml-0.5 text-[10px] text-white/60">%</span>
       </p>
-      <p className="mt-1 text-[11px] tracking-[0.18em] text-white/80 sm:text-xs">
+      <p className="mt-0.5 text-[9px] tracking-[0.18em] text-white/80 sm:text-[10px]">
         NEXT <span className="text-white/40">{'//'}</span> <span className="text-white">{next.label}</span>
       </p>
-      <p className="mt-1 text-[10px] tracking-[0.18em] text-white/40 sm:text-[11px]">
+      <p className="mt-0.5 text-[8px] tracking-[0.18em] text-white/40 sm:text-[9px]">
         SCROLL <span ref={countRef}>00000</span> / {max}
       </p>
     </div>

@@ -69,6 +69,9 @@ All loops pause while the splash covers the page. Mist, chevrons and rings honou
 
 ### Dropping in your own assets
 
+- **Logo:** `art/mnk-logo-source.webp` → `python3 scripts/build_logo.py` writes the transparent
+  `public/brand/mnk-logo.png` (top-left mark) and `src/app/icon.png` (browser tab icon). The wordmark
+  text next to it is `brand` in `src/features/hero/config/content.ts`.
 - **Character artwork:** the hero shows `art/character-bust.webp` (transparent cut-out). To change it,
   replace that file and run `python3 scripts/build_portrait.py` (needs `pip install pillow numpy`). It
   writes the head / body / eye layers to `public/character/` and their pixel geometry to
