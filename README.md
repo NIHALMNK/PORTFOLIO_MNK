@@ -1,9 +1,10 @@
-# Portfolio: Nihal | Developer
+# NIHAL-MNK: Creative Studio portfolio
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · React Three Fiber · GSAP.
 
 Opens with an animated intro: line-art desktop → CRT power-on → "Opening..." + camera zoom →
-terminal types `hello world` → rotating typographic globe of the stack → **Enter Site →**.
+terminal types `hello world` → rotating typographic globe of the stack → **Enter Site →**,
+then a cyberpunk HUD hero with a cursor-tracking 3D robot.
 
 ```bash
 npm install
@@ -20,34 +21,59 @@ hooks, pure logic and config behind a single public `index.ts`.
 
 ```
 src/
-├─ app/                      # Routes only (thin)
-│  ├─ layout.tsx             # fonts, metadata, <SplashProvider>
-│  ├─ page.tsx               # composes feature sections
-│  └─ globals.css            # Tailwind + design tokens (@theme)
-├─ config/
-│  └─ site.ts                # site name, title, description, theme colour
+├─ app/                      # Routes only: layout.tsx (fonts, providers), page.tsx, globals.css (tokens)
+├─ config/site.ts            # site name, title, description, theme colour
 ├─ features/
-│  ├─ splash/
-│  │  ├─ index.ts            # ← public API (import only from '@/features/splash')
-│  │  ├─ config/             # content.ts · theme.ts · timeline.ts · globe.ts · scene.ts
-│  │  ├─ components/         # SplashProvider, SplashScreen, DesktopScene, DesktopRig,
-│  │  │                      # MonitorScreen, TerminalWindow, WordGlobe, SplashControls,
-│  │  │                      # ReplaySplashButton
-│  │  ├─ hooks/              # useSplashTimeline, useTypewriter, useCameraZoom, useSplashKeyboard
-│  │  ├─ lib/                # pure TS, no React: zoom.ts, globe/{layout,colors,render}.ts
-│  │  └─ styles/splash.css   # keyframes (CRT power-on, cursor blink, scanlines)
-│  └─ home/                  # landing sections (Hero, ...), add more features alongside
-├─ hooks/                    # shared hooks (usePrefersReducedMotion, useBodyScrollLock)
-└─ lib/                      # shared utilities (cn)
+│  ├─ splash/                # intro animation (desktop → terminal → word globe)
+│  ├─ hero/                  # HUD landing hero
+│  │  ├─ config/             # content.ts (copy) · character.ts (3D / .glb) · theme.ts
+│  │  ├─ components/
+│  │  │  ├─ HeroSection.tsx  # composition + depth order + GSAP intro
+│  │  │  ├─ background/      # RadarRings (canvas), Atmosphere (mist)
+│  │  │  ├─ title/           # DistortedTitle (metal text + smoky cursor distortion)
+│  │  │  ├─ character/       # CharacterStage (R3F), ProceduralRobot, GltfRobot,
+│  │  │  │                   # useCharacterRig (tracking + blinks), LedEyeRig
+│  │  │  └─ hud/             # TopBar, CornerFrame, SideBadges, ScrollTelemetry,
+│  │  │                      # SectionReadout, StackNavigator, BottomNav, ScrollCue
+│  │  ├─ lib/                # pure TS: radar.ts, ledEyes.ts, layout.ts
+│  │  └─ styles/hero.css
+│  ├─ navigation/            # SECTIONS config + NavigationProvider (shared active section)
+│  └─ audio/                 # AudioToggle (animated waveform) + Web Audio engine
+├─ hooks/                    # usePointer, useAnimationFrame, usePrefersReducedMotion, useBodyScrollLock
+└─ lib/                      # pointer.ts (global pointer store), math.ts, cn.ts
 ```
 
 Conventions:
-- **Server components by default.** Only interactive leaves are `'use client'` (the splash, the
-  replay button). The page under the splash is server-rendered and static.
-- **Features import each other only through `index.ts`.** Internals can change freely.
-- **Logic that isn't React lives in `lib/`** (globe layout/colour/render, zoom maths), so it's
-  reusable and unit-testable.
+- **Server components by default.** Only interactive leaves are `'use client'`.
+- **Features import each other only through `index.ts`.**
+- **Logic that isn't React lives in `lib/`** (radar drawing, LED eye painting, zoom maths, globe layout).
+- **One pointer listener for everything.** `lib/pointer.ts` is a mutable store read inside
+  animation loops, so cursor tracking never causes React re-renders.
 - **Config, not code, for tweaks.** Each feature has a `config/` folder.
+
+## Hero: what's where
+
+| Effect | Implementation |
+| --- | --- |
+| Robot follows the cursor, `^ ^` blinks every 4–6 s and on click | `character/useCharacterRig.ts` (damped yaw/pitch, body parallax, idle sway) + `LedEyeRig.ts` (canvas pixel-LED texture) |
+| Concentric rings, cells light up toward the cursor | `background/RadarRings.tsx` → `lib/radar.ts` (2D canvas, rAF) |
+| CREATIVE / STUDIO smoky distortion | `title/DistortedTitle.tsx`: metal / neon-outline / glow layers, cursor-trail CSS masks, SVG `feTurbulence` + `feDisplacementMap` |
+| Expanding isometric stack nav | `hud/StackNavigator.tsx` (GSAP), synced with `hud/BottomNav.tsx` via `features/navigation` |
+| Audio waveform toggle | `features/audio` (synth drone by default, or your file) |
+| Scroll cue, badge chevrons, mist | `styles/hero.css` (transform/opacity keyframes) |
+| `000%` / `SCROLL 00000 / 75438` | `hud/ScrollTelemetry.tsx`: wheel / touch / arrow keys drive a virtual scroll value |
+
+All loops pause while the splash covers the page. Mist, chevrons and rings honour `prefers-reduced-motion`.
+
+### Dropping in your own assets
+
+- **3D character (.glb):** put it in `public/models/` and set `modelUrl` in
+  `src/features/hero/config/character.ts`. Also set `headNodeName` (rotates to follow the cursor) and
+  `eyeMeshNames` (these get the animated LED texture). Adjust `modelScale` / `modelPosition` to frame it.
+- **Ambient audio:** put a loopable file in `public/audio/` and set `src` in `src/features/audio/config.ts`.
+  Without one, a soft drone is synthesized with the Web Audio API.
+- **Sections:** edit `src/features/navigation/config/sections.ts`. The bottom bar, the stack, and the
+  `01 / 05` counter all follow it.
 
 ## Splash: usage
 

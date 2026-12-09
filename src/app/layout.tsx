@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Inter, JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/config/site';
+import { NavigationProvider } from '@/features/navigation';
 import { SplashProvider } from '@/features/splash';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// Wide, heavy display face for the giant titles (variable width axis → 125%).
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '600'],
@@ -24,10 +27,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${archivo.variable}`}>
       <body>
         {/* frequency="session" plays the intro once per tab instead of on every load */}
-        <SplashProvider frequency="always">{children}</SplashProvider>
+        <SplashProvider frequency="always">
+          <NavigationProvider>{children}</NavigationProvider>
+        </SplashProvider>
       </body>
     </html>
   );

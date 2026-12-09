@@ -1,9 +1,9 @@
-import { Hero } from '@/features/home';
+import { HeroSection } from '@/features/hero';
 
 export default function HomePage() {
   return (
     <main>
-      <Hero />
+      <HeroSection />
     </main>
   );
 }

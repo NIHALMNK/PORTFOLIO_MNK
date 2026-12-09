@@ -2,15 +2,22 @@
 
 /* Design tokens → Tailwind utilities (bg-ink, text-matrix, border-matrix/40, …). */
 @theme {
+  /* splash */
   --color-ink: #050a07;
   --color-matrix: #4ade80;
   --color-matrix-soft: #86efac;
+  /* hero HUD */
+  --color-void: #050706;
+  --color-obsidian: #0b120e;
+  --color-neon: #22ff66;
+  --color-neon-alt: #39ff14;
 }
 
 /* Fonts come from next/font (see app/layout.tsx). */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-archivo), 'Arial Black', Impact, sans-serif;
 }
 
 html {
@@ -18,5 +25,5 @@ html {
 }
 
 body {
-  @apply bg-ink font-sans text-white antialiased;
+  @apply bg-void font-sans text-white antialiased;
 }

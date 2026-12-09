@@ -1,8 +1,8 @@
 /** Site-wide metadata and identity. Used by app/layout.tsx and feature modules. */
 export const siteConfig = {
-  name: 'Nihal | Developer',
-  title: 'Nihal | Full-Stack Developer',
+  name: 'NIHAL-MNK',
+  title: 'NIHAL-MNK | Creative Studio',
   description:
-    'Portfolio of Nihal, a full-stack developer building with React, Next.js, Node.js, TypeScript and the cloud.',
-  themeColor: '#050a07',
+    'NIHAL-MNK: a multidisciplinary creative studio. Idea, design, develop: turning ideas into reality with React, Next.js, Node.js and WebGL.',
+  themeColor: '#050706',
 } as const;
