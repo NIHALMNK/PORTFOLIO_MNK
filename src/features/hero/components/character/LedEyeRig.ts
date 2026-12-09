@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { HERO_COLORS } from '../../config';
-import { LedEyePainter, blinkShape, createGlowCanvas } from '../../lib/ledEyes';
+import { LedEyePainter, blinkShape, createGlowCanvas, type EyePainter } from '../../lib/ledEyes';
 
 /**
  * Owns the eye materials and the blink state. Kept as a class so per-frame
@@ -9,7 +9,6 @@ import { LedEyePainter, blinkShape, createGlowCanvas } from '../../lib/ledEyes';
 export class LedEyeRig {
   readonly eyeMaterial: THREE.MeshBasicMaterial;
   readonly glowMaterial: THREE.MeshBasicMaterial;
-  private painter = new LedEyePainter(HERO_COLORS.led, HERO_COLORS.ledHot);
   private texture: THREE.CanvasTexture;
   private glowTexture: THREE.CanvasTexture;
   private blinkStart = -1;
@@ -18,11 +17,12 @@ export class LedEyeRig {
   constructor(
     private blinkEvery: [number, number],
     private blinkDuration: number,
+    private painter: EyePainter = new LedEyePainter(HERO_COLORS.led, HERO_COLORS.ledHot),
   ) {
     this.painter.paint({ mode: 'open', squash: 1 });
     this.texture = new THREE.CanvasTexture(this.painter.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
-    this.texture.magFilter = THREE.NearestFilter;
+    if (painter.pixelated) this.texture.magFilter = THREE.NearestFilter;
     this.eyeMaterial = new THREE.MeshBasicMaterial({
       map: this.texture,
       transparent: true,

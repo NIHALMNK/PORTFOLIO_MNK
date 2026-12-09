@@ -12,8 +12,18 @@ const CELL = SIZE / GRID;
 
 export type EyeShape = { mode: 'open'; squash: number } | { mode: 'happy' };
 
-export class LedEyePainter {
+/** Anything that can draw the eyes for a given blink shape into a canvas. */
+export interface EyePainter {
   readonly canvas: HTMLCanvasElement;
+  /** true → sample the texture with nearest filtering (crisp LED pixels). */
+  readonly pixelated: boolean;
+  /** Redraws if the shape changed; returns true when the canvas changed. */
+  paint(shape: EyeShape): boolean;
+}
+
+export class LedEyePainter implements EyePainter {
+  readonly canvas: HTMLCanvasElement;
+  readonly pixelated = true;
   private ctx: CanvasRenderingContext2D;
   private lastKey = '';
 

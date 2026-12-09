@@ -56,7 +56,8 @@ Conventions:
 | Effect | Implementation |
 | --- | --- |
 | Robot follows the cursor, `^ ^` blinks every 4–6 s and on click | `character/useCharacterRig.ts` (damped yaw/pitch, body parallax, idle sway) + `LedEyeRig.ts` (canvas pixel-LED texture) |
-| Robot look (egg helmet, visor, headphones, collar, jacket) | `character/ProceduralRobot.tsx` + `lib/robotGeometry.ts` (shapes); colours in `config/theme.ts` (`led` = eye colour) |
+| The character (your artwork) | `character/PortraitRobot.tsx`: body layer + head layer wrapped onto a helmet-shaped surface (`lib/portraitGeometry.ts`) + the art's own LED eyes, blinking via `lib/portraitEyes.ts`. Settings: `portrait` in `config/character.ts` |
+| Code-modelled robot (fallback, `variant: 'procedural'`) | `character/ProceduralRobot.tsx` + `lib/robotGeometry.ts` |
 | Concentric rings, cells light up toward the cursor | `background/RadarRings.tsx` → `lib/radar.ts` (2D canvas, rAF) |
 | CREATIVE / STUDIO smoky distortion | `title/DistortedTitle.tsx`: metal / neon-outline / glow layers, cursor-trail CSS masks, SVG `feTurbulence` + `feDisplacementMap` |
 | Expanding isometric stack nav | `hud/StackNavigator.tsx` (GSAP), synced with `hud/BottomNav.tsx` via `features/navigation` |
@@ -68,6 +69,11 @@ All loops pause while the splash covers the page. Mist, chevrons and rings honou
 
 ### Dropping in your own assets
 
+- **Character artwork:** the hero shows `art/character-bust.webp` (transparent cut-out). To change it,
+  replace that file and run `python3 scripts/build_portrait.py` (needs `pip install pillow numpy`). It
+  writes the head / body / eye layers to `public/character/` and their pixel geometry to
+  `src/features/hero/config/portrait.ts`. If the pose changes, adjust `HEAD_OUTLINE` / `HELMET` at the
+  top of the script first. `art/character-full.webp` is the full-body art, kept for future sections.
 - **3D character (.glb):** put it in `public/models/` and set `modelUrl` in
   `src/features/hero/config/character.ts`. Also set `headNodeName` (rotates to follow the cursor) and
   `eyeMeshNames` (these get the animated LED texture). Adjust `modelScale` / `modelPosition` to frame it.

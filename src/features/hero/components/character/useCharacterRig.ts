@@ -6,6 +6,7 @@ import type * as THREE from 'three';
 import { usePointer } from '@/hooks/usePointer';
 import { damp } from '@/lib/math';
 import { CHARACTER_CONFIG as CFG } from '../../config';
+import type { EyePainter } from '../../lib/ledEyes';
 import { LedEyeRig } from './LedEyeRig';
 
 /**
@@ -17,12 +18,24 @@ import { LedEyeRig } from './LedEyeRig';
  * Attach the returned refs to the head / body / eyes objects. Rotations are
  * applied relative to each object's rest pose, so rigged .glb bones work too.
  */
-export function useCharacterRig() {
+export type CharacterRigOptions = {
+  /** Custom eye renderer (default: procedural pixel-LED eyes). Read once. */
+  createEyePainter?: () => EyePainter;
+  /** Override the head rotation limits / body parallax from CHARACTER_CONFIG. */
+  maxYaw?: number;
+  maxPitch?: number;
+  bodyFollow?: number;
+};
+
+export function useCharacterRig(options: CharacterRigOptions = {}) {
+  const { maxYaw = CFG.maxYaw, maxPitch = CFG.maxPitch, bodyFollow = CFG.bodyFollow } = options;
   const headRef = useRef<THREE.Object3D | null>(null);
   const bodyRef = useRef<THREE.Object3D | null>(null);
   const eyesRef = useRef<THREE.Object3D | null>(null);
   const pointer = usePointer();
-  const [eyeRig] = useState(() => new LedEyeRig(CFG.blinkEvery, CFG.blinkDuration));
+  const [eyeRig] = useState(
+    () => new LedEyeRig(CFG.blinkEvery, CFG.blinkDuration, options.createEyePainter?.()),
+  );
   useEffect(() => () => eyeRig.dispose(), [eyeRig]);
 
   const motion = useRef({ yaw: 0, pitch: 0, bodyYaw: 0, clicks: 0 });
@@ -44,11 +57,11 @@ export function useCharacterRig() {
 
     // Look target: the cursor, or a lazy idle sway when it's away / still.
     const idle = !pointer.inside || performance.now() - pointer.lastMoveAt > 4000;
-    const targetYaw = idle ? Math.sin(t * 0.35) * 0.18 : pointer.x * CFG.maxYaw;
-    const targetPitch = idle ? Math.sin(t * 0.5) * 0.05 : -pointer.y * CFG.maxPitch;
+    const targetYaw = idle ? Math.sin(t * 0.35) * 0.18 : pointer.x * maxYaw;
+    const targetPitch = idle ? Math.sin(t * 0.5) * 0.05 : -pointer.y * maxPitch;
     m.yaw = damp(m.yaw, targetYaw, CFG.headDamping, d);
     m.pitch = damp(m.pitch, targetPitch, CFG.headDamping, d);
-    m.bodyYaw = damp(m.bodyYaw, m.yaw * CFG.bodyFollow, CFG.bodyDamping, d);
+    m.bodyYaw = damp(m.bodyYaw, m.yaw * bodyFollow, CFG.bodyDamping, d);
 
     const head = headRef.current;
     if (head) {

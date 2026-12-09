@@ -4,8 +4,9 @@ import { Suspense, useEffect } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { CHARACTER_CONFIG, HERO_COLORS } from '../../config';
+import { CHARACTER_CONFIG, HERO_COLORS, STAGE_CAMERA } from '../../config';
 import { GltfRobot } from './GltfRobot';
+import { PortraitRobot } from './PortraitRobot';
 import { ProceduralRobot } from './ProceduralRobot';
 
 /**
@@ -18,14 +19,20 @@ export default function CharacterStage({ active }: { active: boolean }) {
       frameloop={active ? 'always' : 'never'}
       dpr={[1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      camera={{ fov: 28, position: [0, -0.18, 12], near: 0.1, far: 60 }}
+      camera={{ fov: STAGE_CAMERA.fov, position: [0, STAGE_CAMERA.y, STAGE_CAMERA.z], near: 0.1, far: 60 }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
     >
       <ResponsiveCamera />
       <StudioEnvironment />
       <Lights />
       <Suspense fallback={null}>
-        {CHARACTER_CONFIG.modelUrl ? <GltfRobot url={CHARACTER_CONFIG.modelUrl} /> : <ProceduralRobot />}
+        {CHARACTER_CONFIG.modelUrl ? (
+          <GltfRobot url={CHARACTER_CONFIG.modelUrl} />
+        ) : CHARACTER_CONFIG.variant === 'portrait' ? (
+          <PortraitRobot />
+        ) : (
+          <ProceduralRobot />
+        )}
       </Suspense>
     </Canvas>
   );
@@ -48,7 +55,7 @@ function StudioEnvironment() {
 }
 
 function fitCamera(camera: THREE.Camera, aspect: number) {
-  camera.position.setZ(aspect < 0.8 ? 12 + (0.8 - aspect) * 9 : 12);
+  camera.position.setZ(aspect < 0.8 ? STAGE_CAMERA.z + (0.8 - aspect) * 9 : STAGE_CAMERA.z);
 }
 
 /** Sets scene.environment from a PMREM'd RoomEnvironment; returns cleanup. */
