@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/* Design tokens → Tailwind utilities (bg-ink, text-matrix, border-matrix/40, …). */
+@theme {
+  --color-ink: #050a07;
+  --color-matrix: #4ade80;
+  --color-matrix-soft: #86efac;
+}
+
+/* Fonts come from next/font (see app/layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink font-sans text-white antialiased;
+}

@@ -1,44 +1,80 @@
-# Portfolio — Splash Screen
+# Portfolio: Nihal | Developer
 
-Animated intro for the portfolio: line-art desktop → CRT power-on → "Opening..." + camera zoom →
-terminal types `hello world` → rotating typographic globe of my stack → **Enter Site →**.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4.
+
+Opens with an animated intro: line-art desktop → CRT power-on → "Opening..." + camera zoom →
+terminal types `hello world` → rotating typographic globe of the stack → **Enter Site →**.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run lint       # ESLint (next/core-web-vitals + typescript)
+npm run typecheck
 ```
 
-## Using it
+## Architecture
+
+Feature-based: `app/` only holds routes and composition, and each feature owns its components,
+hooks, pure logic and config behind a single public `index.ts`.
+
+```
+src/
+├─ app/                      # Routes only (thin)
+│  ├─ layout.tsx             # fonts, metadata, <SplashProvider>
+│  ├─ page.tsx               # composes feature sections
+│  └─ globals.css            # Tailwind + design tokens (@theme)
+├─ config/
+│  └─ site.ts                # site name, title, description, theme colour
+├─ features/
+│  ├─ splash/
+│  │  ├─ index.ts            # ← public API (import only from '@/features/splash')
+│  │  ├─ config/             # content.ts · theme.ts · timeline.ts · globe.ts · scene.ts
+│  │  ├─ components/         # SplashProvider, SplashScreen, DesktopScene, DesktopRig,
+│  │  │                      # MonitorScreen, TerminalWindow, WordGlobe, SplashControls,
+│  │  │                      # ReplaySplashButton
+│  │  ├─ hooks/              # useSplashTimeline, useTypewriter, useCameraZoom, useSplashKeyboard
+│  │  ├─ lib/                # pure TS, no React: zoom.ts, globe/{layout,colors,render}.ts
+│  │  └─ styles/splash.css   # keyframes (CRT power-on, cursor blink, scanlines)
+│  └─ home/                  # landing sections (Hero, ...), add more features alongside
+├─ hooks/                    # shared hooks (usePrefersReducedMotion, useBodyScrollLock)
+└─ lib/                      # shared utilities (cn)
+```
+
+Conventions:
+- **Server components by default.** Only interactive leaves are `'use client'` (the splash, the
+  replay button). The page under the splash is server-rendered and static.
+- **Features import each other only through `index.ts`.** Internals can change freely.
+- **Logic that isn't React lives in `lib/`** (globe layout/colour/render, zoom maths), so it's
+  reusable and unit-testable.
+- **Config, not code, for tweaks.** Each feature has a `config/` folder.
+
+## Splash: usage
+
+It's already wired in `src/app/layout.tsx`:
 
 ```tsx
-import SplashScreen from './components/SplashScreen';
-
-const [showSplash, setShowSplash] = useState(true);
-
-{showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+<SplashProvider frequency="always">{children}</SplashProvider>   // or "session": once per tab
 ```
 
-| Prop | Default | |
-| --- | --- | --- |
-| `onComplete` | — | Called after the exit fade (Enter Site / Skip / Esc / Enter). |
-| `words` | `DEVELOPER_WORDS` | Phrases on the globe. |
-| `prompt` / `command` / `title` | `nihal@dev:~$ ` / `hello world` / `nihal@dev: ~` | Terminal text. |
-| `showSkip` | `true` | Small Skip button during the intro. |
-| `autoCompleteAfter` | — | ms after the globe appears to auto-finish (otherwise waits for the user). |
-| `ctaLabel` | `Enter Site` | CTA text. |
+- The page underneath is `inert` while the intro plays.
+- `useSplash()` → `{ isPlaying, replay }` from any client component.
+- `<ReplaySplashButton />` can go inside server components.
 
-## Tweaking
+`SplashProvider` passes these props through to `SplashScreen`: `words`, `prompt`, `command`, `title`, `ctaLabel`,
+`showSkip`, `autoCompleteAfter` (ms), and `onComplete` (e.g. analytics).
+Exit: **Enter Site →**, **Skip**, `Esc`, or `Enter` once the CTA shows.
+It honours `prefers-reduced-motion` by jumping straight to a still globe.
 
-Everything lives in [`src/components/SplashScreen/config.ts`](src/components/SplashScreen/config.ts):
-the word list, colours, globe palette and speed, and the full stage-by-stage `TIMELINE` (ms).
+## Splash: tweaking (`src/features/splash/config/`)
 
-| File | Role |
+| File | What |
 | --- | --- |
-| `SplashScreen.tsx` | Orchestrates the timeline, camera zoom, skip/CTA, keyboard, exit. |
-| `DesktopSetup.tsx` | SVG rig + monitor overlay (CRT flash, "Opening...", progress bar). |
-| `TerminalScreen.tsx` | Full-screen terminal with auto-typing and block cursor. |
-| `WordGlobe.tsx` | Canvas + `requestAnimationFrame` rotating word sphere. |
-| `splash.css` | Keyframes (CRT power-on, cursor blink, scanlines). |
+| `content.ts` | **`DEVELOPER_WORDS`** (globe phrases), terminal prompt/command/title, CTA label |
+| `theme.ts` | rig/terminal colours, globe palette (ocean blue · land green · desert orange) |
+| `timeline.ts` | every stage timing in ms |
+| `globe.ts` | globe size, rotation speed, reveal duration, font sizes |
+| `scene.ts` | SVG geometry of the monitor glass (keep in sync if you redraw the rig) |
 
-Next.js: the files start with `'use client'`, so you can drop the folder into `app/` projects as is.
-Respects `prefers-reduced-motion` (jumps straight to a static globe).
+If you pass `words` inline, define the array outside the component (module scope) so the globe
+doesn't re-layout on every render.
