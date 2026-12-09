@@ -73,8 +73,8 @@ function Lights() {
       {/* key light, top-front */}
       <directionalLight position={[2.5, 4, 6]} intensity={1.6} color="#e9fff0" />
       {/* strong green rim lights from behind: the neon edge glow */}
-      <pointLight position={[-3.6, 1.4, -2.2]} color={HERO_COLORS.neon} intensity={70} distance={14} />
-      <pointLight position={[3.6, 1.4, -2.2]} color={HERO_COLORS.neon} intensity={70} distance={14} />
+      <pointLight position={[-3.6, 1.4, -2.2]} color={HERO_COLORS.neon} intensity={55} distance={14} />
+      <pointLight position={[3.6, 1.4, -2.2]} color={HERO_COLORS.neon} intensity={55} distance={14} />
       {/* green bounce from the mist below */}
       <pointLight position={[0, -3.6, 2.5]} color={HERO_COLORS.neonAlt} intensity={9} distance={10} />
     </>

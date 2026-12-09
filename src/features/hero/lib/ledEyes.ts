@@ -1,7 +1,7 @@
 /**
  * Pixel-LED eye texture source (2D canvas, no React / three dependency).
  * Draws a grid of glowing "pixels" in one of two shapes:
- *   open  → tall rounded rectangle (squashable vertically for blinks)
+ *   open  → square panel, slightly rounded (squashable vertically for blinks)
  *   happy → upward arc  ^
  * A blink = squash closed → hold ^ → reopen.
  */
@@ -17,7 +17,10 @@ export class LedEyePainter {
   private ctx: CanvasRenderingContext2D;
   private lastKey = '';
 
-  constructor(private color = '#22ff66') {
+  constructor(
+    private color = '#b8ff3a',
+    private hot = '#f1ffd0',
+  ) {
     this.canvas = document.createElement('canvas');
     this.canvas.width = this.canvas.height = SIZE;
     this.ctx = this.canvas.getContext('2d')!;
@@ -41,8 +44,8 @@ export class LedEyePainter {
         // Scanline shimmer: alternate rows slightly dimmer.
         const row = gy % 2 ? 0.82 : 1;
         ctx.globalAlpha = level * row;
-        ctx.fillStyle = level > 0.85 ? '#c8ffd9' : this.color;
-        const pad = 0.8;
+        ctx.fillStyle = level > 0.97 ? this.hot : this.color;
+        const pad = 1.1;
         ctx.fillRect(gx * CELL + pad, gy * CELL + pad, CELL - pad * 2, CELL - pad * 2);
       }
     }
@@ -51,15 +54,15 @@ export class LedEyePainter {
   }
 }
 
-/** Tall rounded rectangle, brighter in the middle. */
+/** Near-square panel with softly rounded corners, hotter in the middle. */
 function openEye(u: number, v: number, squash: number): number {
-  const hw = 0.62;
-  const hh = 0.86 * Math.max(0.08, squash);
-  const r = Math.min(0.3, hh);
+  const hw = 0.84;
+  const hh = 0.92 * Math.max(0.08, squash);
+  const r = Math.min(0.16, hh);
   const dx = Math.max(Math.abs(u) - (hw - r), 0);
   const dy = Math.max(Math.abs(v) - (hh - r), 0);
   if (Math.hypot(dx, dy) > r) return 0;
-  return 0.75 + 0.25 * (1 - Math.abs(u) / hw);
+  return 0.72 + 0.28 * (1 - Math.hypot(u / hw, v / 0.92) / 1.42);
 }
 
 /** Happy arc: a thick upside-down parabola  ^ */
@@ -71,7 +74,7 @@ function happyEye(u: number, v: number): number {
 }
 
 /** Soft radial glow sprite drawn once (used behind each eye). */
-export function createGlowCanvas(color = '34,255,102'): HTMLCanvasElement {
+export function createGlowCanvas(color = '184,255,58'): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const ctx = c.getContext('2d')!;

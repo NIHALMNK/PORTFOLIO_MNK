@@ -35,7 +35,7 @@ src/
 │  │  │  │                   # useCharacterRig (tracking + blinks), LedEyeRig
 │  │  │  └─ hud/             # TopBar, CornerFrame, SideBadges, ScrollTelemetry,
 │  │  │                      # SectionReadout, StackNavigator, BottomNav, ScrollCue
-│  │  ├─ lib/                # pure TS: radar.ts, ledEyes.ts, layout.ts
+│  │  ├─ lib/                # pure TS: radar.ts, ledEyes.ts, layout.ts, robotGeometry.ts
 │  │  └─ styles/hero.css
 │  ├─ navigation/            # SECTIONS config + NavigationProvider (shared active section)
 │  └─ audio/                 # AudioToggle (animated waveform) + Web Audio engine
@@ -56,6 +56,7 @@ Conventions:
 | Effect | Implementation |
 | --- | --- |
 | Robot follows the cursor, `^ ^` blinks every 4–6 s and on click | `character/useCharacterRig.ts` (damped yaw/pitch, body parallax, idle sway) + `LedEyeRig.ts` (canvas pixel-LED texture) |
+| Robot look (egg helmet, visor, headphones, collar, jacket) | `character/ProceduralRobot.tsx` + `lib/robotGeometry.ts` (shapes); colours in `config/theme.ts` (`led` = eye colour) |
 | Concentric rings, cells light up toward the cursor | `background/RadarRings.tsx` → `lib/radar.ts` (2D canvas, rAF) |
 | CREATIVE / STUDIO smoky distortion | `title/DistortedTitle.tsx`: metal / neon-outline / glow layers, cursor-trail CSS masks, SVG `feTurbulence` + `feDisplacementMap` |
 | Expanding isometric stack nav | `hud/StackNavigator.tsx` (GSAP), synced with `hud/BottomNav.tsx` via `features/navigation` |

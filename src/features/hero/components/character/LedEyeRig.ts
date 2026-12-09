@@ -9,7 +9,7 @@ import { LedEyePainter, blinkShape, createGlowCanvas } from '../../lib/ledEyes';
 export class LedEyeRig {
   readonly eyeMaterial: THREE.MeshBasicMaterial;
   readonly glowMaterial: THREE.MeshBasicMaterial;
-  private painter = new LedEyePainter(HERO_COLORS.neon);
+  private painter = new LedEyePainter(HERO_COLORS.led, HERO_COLORS.ledHot);
   private texture: THREE.CanvasTexture;
   private glowTexture: THREE.CanvasTexture;
   private blinkStart = -1;
@@ -30,7 +30,7 @@ export class LedEyeRig {
       depthWrite: false,
       toneMapped: false,
     });
-    this.glowTexture = new THREE.CanvasTexture(createGlowCanvas());
+    this.glowTexture = new THREE.CanvasTexture(createGlowCanvas(HERO_COLORS.ledRgb));
     this.glowTexture.colorSpace = THREE.SRGBColorSpace;
     this.glowMaterial = new THREE.MeshBasicMaterial({
       map: this.glowTexture,
